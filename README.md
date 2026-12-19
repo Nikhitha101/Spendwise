@@ -43,8 +43,8 @@ A full-stack MERN application built to solve a practical everyday problem: track
 3. Open http://localhost:5173/ in your browser.
 
 ## Screenshots & Demonstration
-- Dashboard: ![Spendwise Dashboard](./Screenshots/dashboard.png)
-- Monthly Filtering: ![Spendwise Monthly View](./Screenshots/monthly.png)
+- Dashboard: ![Spendwise Dashboard](./Screenshots/Dashboard.png)
+- Monthly Filtering: ![Spendwise Monthly View](./Screenshots/Monthly.png)
 (Update those two filenames if the files inside your Screenshots/ folder have different names.)
 
 ##  AI Development Experience (Code0)
