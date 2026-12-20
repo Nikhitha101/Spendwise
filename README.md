@@ -60,3 +60,13 @@ Known Limitations & Verification Notes:
 2. API Client & Proxy Debugging: Resolved import/path mismatches and Vite /api proxy routing; independently confirmed responses in DevTools.
 3. CRUD UI & INR Formatting: Built transaction forms, summary cards, and Intl.NumberFormat('en-IN') formatting; independently tested create, edit, delete, and hard-refresh flows.
 4. Monthly Filtering & Comic Styling: Implemented YYYY-MM month filtering and Blue/Red comic styling; independently checked totals and responsiveness.
+
+## Live Demo Notice
+
+The deployed version of SpendWise runs as a **single-workspace demo** without user authentication. All visitors share the same MongoDB Atlas collection—please use sample data when testing and avoid entering sensitive personal financial details.
+
+## Future Enhancements
+
+- **JWT Authentication & Multi-User Support:** User signup/login with isolated per-user transaction collections (`userId` scoping).
+- **Protected API Routes:** Auth middleware, password hashing (`bcryptjs`), and token refresh handling.
+- **CSV / PDF Export:** Download monthly and all-time transaction reports.
