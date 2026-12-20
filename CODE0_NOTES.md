@@ -1,5 +1,13 @@
-Reviewed models/transaction.js: negative/zero amounts rejected (min 0.01); still allow NaN/Infinity and file is lowercase (transaction.js).
+# Code0 Development Notes — SpendWise
 
-Explained getSummary in transactionController.js: sums raw float amounts with += then rounds once at end using toFixed(2), which can cause ±0.01 balance drift from IEEE‑754 accumulation.
+## Summary of Code0 Usage
+Used Code0 during backend review and wiring to inspect schema constraints, analyze summary calculation precision, and wire Express routes, error handling, and database startup.
 
-Added `routes/transactionRoutes.js`, `middleware/errorHandler.js`, and `server.js` to expose `/api/transactions` (including `/summary`), normalize CastError/ValidationError responses, and connect MongoDB on startup.
+## Findings & Changes
+- **`models/transaction.js`:** Enforces a `0.01` minimum amount (rejecting zero and negative values). Still needs hardening against `NaN`/`Infinity`, and the filename uses lowercase (`transaction.js`).
+- **`controllers/transactionController.js` (`getSummary`):** Accumulates raw float amounts with `+=` and rounds once at the end using `toFixed(2)`, which can cause `±0.01` balance drift due to IEEE-754 floating-point accumulation.
+- **`routes/transactionRoutes.js`, `middleware/errorHandler.js`, & `server.js`:** Exposed `/api/transactions` (including `/summary`), normalized Mongoose `CastError` and `ValidationError` responses, and connected MongoDB Atlas on startup.
+
+## Manual Verification
+- Confirmed CRUD operations, `en-IN` INR formatting, `YYYY-MM` filtering, and MongoDB Atlas persistence across hard refreshes.
+- Remaining product gaps: shared workspace (no authentication/multi-user isolation), no pagination or bulk delete, and client-side monthly totals.

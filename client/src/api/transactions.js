@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+const rawBase = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const baseURL = rawBase ? `${rawBase}/api/transactions` : '/api/transactions';
+
 const api = axios.create({
-  baseURL: '/api/transactions',
+  baseURL,
 });
 
 export const fetchTransactions = (params = {}) => api.get('/', { params });
